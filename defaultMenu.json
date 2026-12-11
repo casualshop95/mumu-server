@@ -1,0 +1,1037 @@
+{
+ "version": 1,
+ "brands": {
+  "mumu": {
+   "categories": [
+    {
+     "cat": "Hamburguesas",
+     "items": [
+      {
+       "key": "mr_classic",
+       "name": "Mr Classic",
+       "price": 12,
+       "desc": "El clásico de siempre, sin disfraces.",
+       "ing": "Pan brioche, carne de vaca, lechuga, tomate, cebolla, pepinillo, ketchup, mostaza y patatas fritas bastón.",
+       "mods": [
+        "Sin cebolla",
+        "Sin pepinillos",
+        "Sin tomate",
+        "Sin lechuga",
+        "Sin ketchup",
+        "Sin mostaza"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": true,
+       "img": "mr_classic",
+       "available": true
+      },
+      {
+       "key": "cheddar_bacon",
+       "name": "Cheddar Bacon",
+       "price": 12.5,
+       "desc": "Cheddar fundido y bacon crujiente: dúo imbatible.",
+       "ing": "Pan brioche, carne de vaca, lechuga, tomate, cebolla, pepinillo, cheddar, bacon, ketchup, mostaza y patatas fritas bastón.",
+       "mods": [
+        "Sin queso",
+        "Sin bacon",
+        "Sin cebolla",
+        "Sin pepinillos",
+        "Sin tomate",
+        "Sin lechuga",
+        "Sin ketchup",
+        "Sin mostaza"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": true,
+       "img": "cheddar_bacon",
+       "available": true
+      },
+      {
+       "key": "crunchy_chicken",
+       "name": "Crunchy Chicken",
+       "price": 11.5,
+       "desc": "Pollo dorado, crujiente y cremoso a la vez.",
+       "ing": "Pan brioche, hamburguesa de pollo, lechuga, tomate, salsa ranch y patatas fritas bastón.",
+       "mods": [
+        "Sin tomate",
+        "Sin lechuga",
+        "Sin salsa"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": false,
+       "img": "crunchy_chicken",
+       "available": true
+      },
+      {
+       "key": "smoked_bbq",
+       "name": "Smoked BBQ",
+       "price": 14,
+       "desc": "Ahumada, intensa y con mucho carácter.",
+       "ing": "Pan brioche, carne de vaca, cebolla salteada, cheddar, bacon, cebolla frita crujiente, salsa smoked BBQ y patatas fritas bastón.",
+       "mods": [
+        "Sin cebolla salteada",
+        "Sin cebolla frita crujiente",
+        "Sin queso",
+        "Sin bacon",
+        "Sin salsa"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": true,
+       "img": "smoked_bbq",
+       "available": true
+      },
+      {
+       "key": "cosa_nostra",
+       "name": "Cosa Nostra",
+       "price": 14,
+       "desc": "Una oferta que no podrás rechazar.",
+       "ing": "Pan brioche, carne de vaca, rúcula, tomate, mozzarella, tomate seco, mayonesa con pesto y patatas fritas bastón.",
+       "mods": [
+        "Sin rúcula",
+        "Sin tomate",
+        "Sin tomate seco",
+        "Sin queso",
+        "Sin salsa"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": true,
+       "img": "cosa_nostra",
+       "available": true
+      },
+      {
+       "key": "el_pastor",
+       "name": "El Pastor",
+       "price": 14,
+       "desc": "Dulce, cremosa y con alma de queso de cabra.",
+       "ing": "Pan brioche, carne de vaca, tomate, queso rulo de cabra, rúcula, cebolla caramelizada, mayonesa de miel y mostaza y patatas fritas bastón.",
+       "mods": [
+        "Sin tomate",
+        "Sin queso",
+        "Sin cebolla",
+        "Sin rúcula",
+        "Sin salsa"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": true,
+       "img": "el_pastor",
+       "available": true
+      },
+      {
+       "key": "pantera_negra",
+       "name": "Pantera Negra",
+       "price": 14,
+       "desc": "Pan negro, sabor sin sombras.",
+       "ing": "Pan brioche negro, carne de vaca, cheddar, bacon, mayonesa con parmesano, salsa de cereza y patatas fritas bastón.",
+       "mods": [
+        "Sin queso",
+        "Sin bacon",
+        "Sin salsa de cereza",
+        "Sin salsa"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": true,
+       "img": "pantera_negra",
+       "available": true
+      },
+      {
+       "key": "pulled_pork_burger",
+       "name": "Pulled Pork",
+       "price": 14,
+       "desc": "Cerdo desmenuzado, horas de cocción en cada bocado.",
+       "ing": "Pan brioche, pulled pork, ensalada de col, bacon, cebolla al vinagre, spicy mayo con chipotle y patatas fritas bastón.",
+       "mods": [
+        "Sin ensalada de col",
+        "Sin bacon",
+        "Sin cebolla",
+        "Sin salsa"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": false,
+       "img": "pulled_pork_burger",
+       "available": true
+      },
+      {
+       "key": "bosque_azul",
+       "name": "Bosque Azul",
+       "price": 14,
+       "desc": "Un paseo por el bosque: setas, bacon y queso azul.",
+       "ing": "Pan brioche, carne de vaca, cebolla caramelizada, bacon, salsa de champiñones y queso azul y patatas fritas bastón.",
+       "mods": [
+        "Sin cebolla",
+        "Sin bacon",
+        "Sin salsa"
+       ],
+       "extras": [
+        [
+         "Extra Bacon",
+         1
+        ],
+        [
+         "Extra Cheddar",
+         1
+        ],
+        [
+         "Extra Mozzarella",
+         1
+        ],
+        [
+         "Extra Cebolla Caramelizada",
+         1
+        ],
+        [
+         "Extra Rulo de Cabra",
+         1
+        ],
+        [
+         "Extra Pulled Pork",
+         2
+        ],
+        [
+         "Extra Salsa Cereza",
+         1
+        ],
+        [
+         "Cambio Patatas Gajo",
+         0.5
+        ]
+       ],
+       "meat": true,
+       "img": "bosque_azul",
+       "available": true
+      }
+     ]
+    },
+    {
+     "cat": "Complementos",
+     "items": [
+      {
+       "key": "alitas_de_pollo_fritas",
+       "name": "Alitas de Pollo Fritas",
+       "price": 8,
+       "desc": "Alitas fritas sin salsa.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "alitas_fritas",
+       "available": true
+      },
+      {
+       "key": "alitas_de_pollo_en_salsa_bbq",
+       "name": "Alitas de Pollo en Salsa BBQ",
+       "price": 8,
+       "desc": "Glaseadas con salsa BBQ y sésamo.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "alitas_bbq",
+       "available": true
+      },
+      {
+       "key": "alitas_de_pollo_en_salsa_bbq_picante",
+       "name": "Alitas de Pollo en Salsa BBQ Picante",
+       "price": 8,
+       "desc": "BBQ con un toque picante.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "alitas_bbq_picante",
+       "available": true
+      },
+      {
+       "key": "alitas_de_pollo_en_salsa_buffalo",
+       "name": "Alitas de Pollo en Salsa Buffalo",
+       "price": 8,
+       "desc": "Clásicas buffalo.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "alitas_buffalo",
+       "available": true
+      },
+      {
+       "key": "patatas_fritas",
+       "name": "Patatas Fritas",
+       "price": 3.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [
+        [
+         "Extra Salsa Patatas",
+         0.5
+        ]
+       ],
+       "meat": false,
+       "img": "patatas_fritas",
+       "available": true
+      },
+      {
+       "key": "patatas_fritas_de_gajo",
+       "name": "Patatas Fritas de Gajo",
+       "price": 4,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [
+        [
+         "Extra Salsa Patatas",
+         0.5
+        ]
+       ],
+       "meat": false,
+       "img": "patatas_gajo",
+       "available": true
+      }
+     ]
+    },
+    {
+     "cat": "Bebidas",
+     "items": [
+      {
+       "key": "coca_cola_classic",
+       "name": "Coca-Cola Classic",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "coca_cola",
+       "available": true
+      },
+      {
+       "key": "coca_cola_zero",
+       "name": "Coca-Cola Zero",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "coca_cola_zero",
+       "available": true
+      },
+      {
+       "key": "fanta_naranja",
+       "name": "Fanta Naranja",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "fanta_naranja",
+       "available": true
+      },
+      {
+       "key": "fanta_limon",
+       "name": "Fanta Limón",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "fanta_limon",
+       "available": true
+      },
+      {
+       "key": "aquarius_limon",
+       "name": "Aquarius Limón",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "aquarius_limon",
+       "available": true
+      },
+      {
+       "key": "aquarius_naranja",
+       "name": "Aquarius Naranja",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "aquarius_naranja",
+       "available": true
+      },
+      {
+       "key": "nestea",
+       "name": "Nestea",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "nestea",
+       "available": true
+      },
+      {
+       "key": "agua_sin_gas",
+       "name": "Agua sin gas",
+       "price": 1,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "agua",
+       "available": true
+      },
+      {
+       "key": "mahou_5_estrellas",
+       "name": "Mahou 5 Estrellas",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "mahou",
+       "available": true
+      },
+      {
+       "key": "mahou_sin_alcohol",
+       "name": "Mahou sin alcohol",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "mahou_00",
+       "available": true
+      }
+     ]
+    },
+    {
+     "cat": "Postres",
+     "items": [
+      {
+       "key": "tartaleta_de_manzana",
+       "name": "Tartaleta de Manzana",
+       "price": 4.9,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "tartaleta",
+       "available": true
+      },
+      {
+       "key": "brownie_con_nueces",
+       "name": "Brownie con Nueces",
+       "price": 4.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "brownie",
+       "available": true
+      }
+     ]
+    }
+   ]
+  },
+  "hotspot": {
+   "categories": [
+    {
+     "cat": "Pizzas",
+     "items": [
+      {
+       "key": "margherita",
+       "name": "Margherita",
+       "price": 9,
+       "desc": "Tomate, mozzarella y albahaca fresca.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_margherita",
+       "available": true
+      },
+      {
+       "key": "prosciutto_funghi",
+       "name": "Prosciutto Funghi",
+       "price": 10.5,
+       "desc": "Mozzarella, jamón cocido y champiñones.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_prosciutto",
+       "available": true
+      },
+      {
+       "key": "di_parma",
+       "name": "Di Parma",
+       "price": 10.5,
+       "desc": "Jamón de Parma, rúcula, tomate seco y parmesano.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_di_parma",
+       "available": true
+      },
+      {
+       "key": "tonno_e_cipolla",
+       "name": "Tonno e Cipolla",
+       "price": 10.5,
+       "desc": "Atún, cebolla roja, tomate cherry y mozzarella.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_tonno",
+       "available": true
+      },
+      {
+       "key": "pepperoni",
+       "name": "Pepperoni",
+       "price": 10.5,
+       "desc": "Mozzarella y generoso pepperoni.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_pepperoni",
+       "available": true
+      },
+      {
+       "key": "pizza_bbq",
+       "name": "Pizza BBQ",
+       "price": 10.5,
+       "desc": "Mozzarella, carne, bacon y salsa BBQ.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_bbq",
+       "available": true
+      },
+      {
+       "key": "quattro_formaggi",
+       "name": "Quattro Formaggi",
+       "price": 10.5,
+       "desc": "Cuatro quesos, con toque de queso azul.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_quattro_formaggi",
+       "available": true
+      },
+      {
+       "key": "chicken_pesto",
+       "name": "Chicken Pesto",
+       "price": 10.5,
+       "desc": "Pollo, mozzarella, pesto y tomate cherry.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_chicken_pesto",
+       "available": true
+      },
+      {
+       "key": "huerta_de_la_nonna",
+       "name": "Huerta de la Nonna",
+       "price": 10.5,
+       "desc": "Berenjena, champiñones, tomate cherry y mozzarella.",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "pz_huerta",
+       "available": true
+      }
+     ]
+    },
+    {
+     "cat": "Complementos",
+     "items": [
+      {
+       "key": "nuggets_de_pollo",
+       "name": "Nuggets de Pollo",
+       "price": 6,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "hs_nuggets",
+       "available": true
+      },
+      {
+       "key": "croquetas_de_jamon",
+       "name": "Croquetas de Jamón",
+       "price": 7,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "hs_croquetas",
+       "available": true
+      },
+      {
+       "key": "alitas_de_pollo_fritas",
+       "name": "Alitas de Pollo Fritas",
+       "price": 8,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "hs_alitas_fritas",
+       "available": true
+      },
+      {
+       "key": "patatas_fritas_de_gajo",
+       "name": "Patatas Fritas de Gajo",
+       "price": 4,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "hs_patatas_gajo",
+       "available": true
+      }
+     ]
+    },
+    {
+     "cat": "Bebidas",
+     "items": [
+      {
+       "key": "coca_cola_classic",
+       "name": "Coca-Cola Classic",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "coca_cola",
+       "available": true
+      },
+      {
+       "key": "coca_cola_zero",
+       "name": "Coca-Cola Zero",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "coca_cola_zero",
+       "available": true
+      },
+      {
+       "key": "fanta_naranja",
+       "name": "Fanta Naranja",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "fanta_naranja",
+       "available": true
+      },
+      {
+       "key": "fanta_limon",
+       "name": "Fanta Limón",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "fanta_limon",
+       "available": true
+      },
+      {
+       "key": "aquarius_limon",
+       "name": "Aquarius Limón",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "aquarius_limon",
+       "available": true
+      },
+      {
+       "key": "aquarius_naranja",
+       "name": "Aquarius Naranja",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "aquarius_naranja",
+       "available": true
+      },
+      {
+       "key": "nestea",
+       "name": "Nestea",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "nestea",
+       "available": true
+      },
+      {
+       "key": "agua_sin_gas",
+       "name": "Agua sin gas",
+       "price": 1,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "agua",
+       "available": true
+      },
+      {
+       "key": "mahou_5_estrellas",
+       "name": "Mahou 5 Estrellas",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "mahou",
+       "available": true
+      },
+      {
+       "key": "mahou_sin_alcohol",
+       "name": "Mahou sin alcohol",
+       "price": 2.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "mahou_00",
+       "available": true
+      }
+     ]
+    },
+    {
+     "cat": "Postres",
+     "items": [
+      {
+       "key": "tartaleta_de_manzana",
+       "name": "Tartaleta de Manzana",
+       "price": 4.9,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "hs_tartaleta",
+       "available": true
+      },
+      {
+       "key": "brownie_con_nueces",
+       "name": "Brownie con Nueces",
+       "price": 4.5,
+       "desc": "",
+       "ing": "",
+       "mods": [],
+       "extras": [],
+       "meat": false,
+       "img": "hs_brownie",
+       "available": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "deleted": []
+}
