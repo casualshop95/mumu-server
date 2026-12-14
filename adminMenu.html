@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Меню · MU-MU / HOT SPOT</title>
+<style>
+:root{--bg:#121214;--card:#1c1c20;--line:#2e2e35;--text:#f2f2f2;--mut:#9a9aa5;--red:#e53935;--grn:#2e9e5b;--amb:#e0a21b;--blu:#3b82f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:14px 14px 110px;max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:4px 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#lsw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;margin-top:4px}
+#lsw button{border:0;border-radius:0;background:transparent;color:var(--mut);padding:7px 11px;font-size:12px;min-height:0;font-weight:600;cursor:pointer}
+#lsw button.on{background:#fff;color:#000}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.tab{font:inherit;font-weight:700;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.tab.on{color:#fff;border-color:#fff}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:#0f0f12;border:1px solid var(--line);border-radius:10px;padding:11px}
+textarea{min-height:84px;resize:vertical}
+#q{margin-bottom:6px}
+.warn{background:#3a2a07;border:1px solid var(--amb);color:#ffd98a;border-radius:12px;padding:11px 13px;font-size:14px;margin:10px 0}
+.cath{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}
+.cath h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0}
+.mini{font:inherit;font-size:13px;color:#fff;background:#2b2b31;border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer}
+.row{display:grid;grid-template-columns:auto 1fr 92px;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row.off{opacity:.6}
+.row .nm{min-width:0;cursor:pointer}
+.row .nm b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .nm small{color:var(--mut);font-size:12px}
+.row input{padding:9px 8px;text-align:right}
+.sw{position:relative;width:50px;height:30px;flex:none}
+.sw input{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;background:#4a4a52;border-radius:999px;transition:.15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+i{background:var(--grn)}
+.sw input:checked+i::after{left:23px}
+.sw.dis{opacity:.35;pointer-events:none}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.b-off{background:#a82320;color:#fff}.b-new{background:#1f4fa8;color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#000d;backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 14px;display:none}
+.bar.show{display:block}
+.bar div{max-width:612px;margin:0 auto;display:flex;gap:10px}
+.btn{font:inherit;font-weight:700;color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer;flex:1}
+.g{background:var(--grn)}.r{background:#a82320}.n{background:#2b2b31;border:1px solid var(--line)}
+.ov{position:fixed;inset:0;background:#000a;display:none;z-index:10;overflow:auto;padding:14px}
+.ov.open{display:block}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:620px;margin:0 auto 60px}
+.sheet h3{margin:0 0 10px;font-size:18px}
+.sheet label{display:block;font-size:13px;color:var(--mut);margin:13px 0 5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}.chip{font:inherit;font-size:13px;color:#fff;background:#2b2b31;border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;line-height:1.2}.chip.on{background:#1f4fa8;border-color:#3b82f6}.chip small{opacity:.7}.xrow{display:grid;grid-template-columns:1fr 84px auto;gap:8px;align-items:center;margin-bottom:7px}.xrow span{font-size:14px;overflow:hidden;text-overflow:ellipsis}.xrow input{padding:8px}.addrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:6px}.addrow.x{grid-template-columns:1fr 84px auto}.sub{font-size:12px;color:var(--mut);margin:8px 0 5px}
+.chk{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--text);font-size:15px}
+.chk input{width:22px;height:22px;flex:none}
+.sheet .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+#toast{position:fixed;left:14px;right:14px;bottom:84px;max-width:612px;margin:0 auto;background:#000;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-line;display:none;z-index:20}
+</style></head><body>
+<div class="top"><h1 id="ttl">Меню та ціни</h1><div id="lsw"><button data-l="uk">УКР</button><button data-l="es">ESP</button></div></div>
+<div id="stor"></div>
+<div class="tabs"><button class="tab on" data-b="mumu">MU-MU GRILL</button><button class="tab" data-b="hotspot">HOT SPOT</button></div>
+<input id="q" type="search" placeholder="Пошук…">
+<div id="list"></div>
+<div style="margin-top:18px"><button class="mini" id="addcat">+ Нова категорія</button></div>
+
+<div class="bar" id="bar"><div><button class="btn n" id="discard">Скасувати</button><button class="btn g" id="save">Зберегти зміни</button></div></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+var KEY = new URLSearchParams(location.search).get('key') || '';
+var $ = function (i) { return document.getElementById(i) };
+var ES = {
+ 'Меню та ціни':'Menú y precios','Пошук…':'Buscar…','+ Нова категорія':'+ Nueva categoría',
+ 'Скасувати':'Cancelar','Зберегти зміни':'Guardar cambios','Є':'Hay','Немає':'Agotado',
+ '+ Додати':'+ Añadir','Редагувати':'Editar','Нова позиція':'Nuevo producto','Назва (ES)':'Nombre (ES)',
+ 'Ціна, €':'Precio, €','Категорія':'Categoría','Короткий опис (ES)':'Descripción corta (ES)','Склад (ES)':'Ingredientes (ES)',
+ 'Модифікації: одна на рядок (безкоштовні, напр. «Sin cebolla»)':'Modificaciones: una por línea (gratis, p. ej. «Sin cebolla»)',
+ 'Екстри: «Назва | ціна» на рядок':'Extras: «Nombre | precio» por línea',
+ 'Питати прожарку м’яса (для бургерів)':'Preguntar el punto de la carne (hamburguesas)',
+ 'Фото: назва файлу без .jpg з папки images (порожньо = логотип)':'Foto: nombre del archivo sin .jpg de la carpeta images (vacío = logo)',
+ 'Англійська (необов’язково)':'Inglés (opcional)','Назва (EN)':'Nombre (EN)','Опис (EN)':'Descripción (EN)','Склад (EN)':'Ingredientes (EN)',
+ 'ID варіанта Loyverse (необов’язково)':'ID de variante de Loyverse (opcional)',
+ 'Готово':'Hecho','Видалити':'Eliminar','↑ Вище':'↑ Subir','↓ Нижче':'↓ Bajar','Закрити':'Cerrar',
+ 'Назва нової категорії':'Nombre de la nueva categoría','Видалити «':'¿Eliminar «','»? Зміна збережеться після «Зберегти».':'»? Se guardará al pulsar «Guardar».',
+ 'Збережено ✅':'Guardado ✅','Не збережено: ':'No guardado: ','Немає зв’язку із сервером':'Sin conexión con el servidor',
+ 'Не вдалося завантажити меню (перевірте ключ у посиланні)':'No se pudo cargar el menú (revisa la clave del enlace)',
+ 'Є незбережені зміни: ':'Cambios sin guardar: ',
+ '⚠️ Сховище тимчасове: зміни меню зникнуть після наступного оновлення коду. Створіть Volume у Railway (шлях /data) — і це зникне.':'⚠️ Almacenamiento temporal: los cambios se perderán en la próxima actualización de código. Crea un Volume en Railway (ruta /data) y este aviso desaparecerá.',
+ 'Нова':'Nuevo','Видалити категорію? Вона порожня.':'¿Eliminar la categoría? Está vacía.','Видалити категорію':'Eliminar categoría',
+ 'Спершу збережіть нову позицію, тоді можна вимикати':'Guarda primero el producto nuevo, luego podrás desactivarlo',
+ 'Додати зі списку:':'Añadir de la lista:','Нова модифікація…':'Nueva modificación…','Нова екстра…':'Nuevo extra…','ціна':'precio','Додати':'Añadir','Модифікації (безкоштовні)':'Modificaciones (gratis)','Екстри (платні)':'Extras (de pago)','Обрано:':'Elegido:','Нічого не обрано':'Nada elegido','Позначено «немає»: ':'Marcado como agotado: ','Знову є: ':'Disponible de nuevo: '
+};
+var PL = 'uk'; try { var sv = localStorage.getItem('mlang'); if (sv === 'uk' || sv === 'es') PL = sv } catch (e) {}
+function U(s) { return (PL === 'es' && ES[s]) || s }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+
+var data = null, menu = null, brand = 'mumu', dirty = 0, persistent = true, editing = null;
+
+function toast(t) { var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none' }, 6000) }
+function api(path, body) {
+  var url = path + (path.indexOf('?') < 0 ? '?' : '&') + 'key=' + encodeURIComponent(KEY);
+  var opt = body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' };
+  return fetch(url, opt).then(function (r) { return r.json().then(function (j) { j._status = r.status; return j }) });
+}
+function eur(n) { return Number(n).toFixed(2).replace('.', ',') + ' €' }
+function setDirty(n) { dirty = n; $('bar').classList.toggle('show', dirty > 0); $('save').textContent = U('Зберегти зміни') + (dirty ? ' (' + dirty + ')' : '') }
+function touch() { setDirty(dirty + 1) }
+
+function load() {
+  api('/admin/menu-data').then(function (j) {
+    if (!j.menu) throw 0;
+    menu = j.menu; persistent = j.persistent; setDirty(0); render();
+  }).catch(function () { $('list').innerHTML = '<div class="warn">' + U('Не вдалося завантажити меню (перевірте ключ у посиланні)') + '</div>' });
+}
+
+function render() {
+  $('ttl').textContent = U('Меню та ціни'); $('q').placeholder = U('Пошук…'); $('addcat').textContent = U('+ Нова категорія');
+  document.querySelectorAll('#lsw button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === PL) });
+  document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.b === brand) });
+  $('stor').innerHTML = persistent ? '' : '<div class="warn">' + U('⚠️ Сховище тимчасове: зміни меню зникнуть після наступного оновлення коду. Створіть Volume у Railway (шлях /data) — і це зникне.') + '</div>';
+  var q = $('q').value.trim().toLowerCase();
+  var cats = menu.brands[brand].categories, h = '';
+  cats.forEach(function (c, ci) {
+    var items = c.items.map(function (it, ii) { return { it: it, ii: ii } }).filter(function (o) { return !q || o.it.name.toLowerCase().indexOf(q) >= 0 });
+    if (q && !items.length) return;
+    h += '<div class="cath"><h2>' + esc(c.cat) + '</h2><button class="mini" data-add="' + ci + '">' + U('+ Додати') + '</button></div>';
+    if (!c.items.length) h += '<button class="mini" data-delcat="' + ci + '">' + U('Видалити категорію') + '</button>';
+    items.forEach(function (o) {
+      var it = o.it, off = it.available === false;
+      h += '<div class="row' + (off ? ' off' : '') + '"><label class="sw' + (it._new ? ' dis' : '') + '"><input type="checkbox" data-sw="' + ci + ':' + o.ii + '"' + (off ? '' : ' checked') + '><i></i></label>' +
+        '<div class="nm" data-ed="' + ci + ':' + o.ii + '"><b>' + esc(it.name) + (off ? '<span class="badge b-off">' + U('Немає') + '</span>' : '') + (it._new ? '<span class="badge b-new">' + U('Нова') + '</span>' : '') + '</b><small>' + U('Редагувати') + '</small></div>' +
+        '<input type="number" inputmode="decimal" step="0.1" min="0" value="' + it.price + '" data-pr="' + ci + ':' + o.ii + '"></div>';
+    });
+  });
+  $('list').innerHTML = h;
+}
+
+function loc(s) { var p = s.split(':'); return { c: +p[0], i: +p[1] } }
+function itemAt(s) { var l = loc(s); return menu.brands[brand].categories[l.c].items[l.i] }
+function otherBrand() { return brand === 'mumu' ? 'hotspot' : 'mumu' }
+function syncPrice(key, price) { // misma clave = mismo precio en ambas marcas
+  ['mumu', 'hotspot'].forEach(function (b) { menu.brands[b].categories.forEach(function (c) { c.items.forEach(function (it) { if (it.key && it.key === key) it.price = price }) }) });
+}
+function syncExtras(item) { // mismo extra = mismo precio en todos los productos
+  (item.extras || []).forEach(function (e) {
+    ['mumu', 'hotspot'].forEach(function (b) { menu.brands[b].categories.forEach(function (c) { c.items.forEach(function (it) { (it.extras || []).forEach(function (x) { if (x[0].toLowerCase() === e[0].toLowerCase()) x[1] = e[1] }) }) }) });
+  });
+}
+
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.dataset.pr) {
+    var it = itemAt(t.dataset.pr), v = parseFloat(String(t.value).replace(',', '.'));
+    if (!isFinite(v) || v < 0) { t.value = it.price; return }
+    it.price = Math.round(v * 100) / 100; if (it.key) syncPrice(it.key, it.price); touch(); render();
+  } else if (t.dataset.sw) {
+    var it2 = itemAt(t.dataset.sw), want = t.checked;
+    if (it2._new) { t.checked = !want; toast(U('Спершу збережіть нову позицію, тоді можна вимикати')); return }
+    api('/admin/menu-toggle', { brand: brand, key: it2.key, available: want }).then(function (j) {
+      if (j.ok) { it2.available = j.available; toast((j.available ? U('Знову є: ') : U('Позначено «немає»: ')) + it2.name) } else { toast(U('Не збережено: ') + (j.error || '')) }
+      render();
+    }).catch(function () { toast(U('Немає зв’язку із сервером')); render() });
+  }
+});
+$('q').oninput = render;
+$('lsw').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; PL = b.dataset.l; try { localStorage.setItem('mlang', PL) } catch (x) {} setDirty(dirty); render() };
+document.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('.tab'); if (!b) return; brand = b.dataset.b; $('q').value = ''; render() };
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-ed],[data-add],[data-delcat]'); if (!t) return;
+  if (t.dataset.ed) openEditor(loc(t.dataset.ed).c, loc(t.dataset.ed).i);
+  else if (t.dataset.add) openEditor(+t.dataset.add, -1);
+  else if (t.dataset.delcat) { var ci = +t.dataset.delcat; if (!menu.brands[brand].categories[ci].items.length && confirm(U('Видалити категорію? Вона порожня.'))) { menu.brands[brand].categories.splice(ci, 1); touch(); render() } }
+});
+$('addcat').onclick = function () {
+  var n = prompt(U('Назва нової категорії')); if (!n || !n.trim()) return;
+  menu.brands[brand].categories.push({ cat: n.trim(), items: [] }); touch(); render();
+};
+
+// ---------- editor de producto ----------
+function openEditor(ci, ii) {
+  var cats = menu.brands[brand].categories, isNew = ii < 0;
+  var it = isNew ? { name: '', price: 0, desc: '', ing: '', mods: [], extras: [], meat: false, img: '', available: true, name_en: '', desc_en: '', ing_en: '' } : cats[ci].items[ii];
+  editing = { ci: ci, ii: ii, isNew: isNew, mods: (it.mods || []).slice(), extras: (it.extras || []).map(function (e) { return [e[0], e[1]] }) };
+  var catOpts = cats.map(function (c, k) { return '<option value="' + k + '"' + (k === ci ? ' selected' : '') + '>' + esc(c.cat) + '</option>' }).join('');
+  $('sheet').innerHTML = '<h3>' + esc(isNew ? U('Нова позиція') : it.name) + '</h3>' +
+    '<label>' + U('Назва (ES)') + '</label><input id="f-name" value="' + esc(it.name) + '" maxlength="80">' +
+    '<div class="two"><div><label>' + U('Ціна, €') + '</label><input id="f-price" type="number" inputmode="decimal" step="0.1" min="0" value="' + it.price + '"></div>' +
+    '<div><label>' + U('Категорія') + '</label><select id="f-cat">' + catOpts + '</select></div></div>' +
+    '<label>' + U('Короткий опис (ES)') + '</label><input id="f-desc" value="' + esc(it.desc) + '" maxlength="400">' +
+    '<label>' + U('Склад (ES)') + '</label><textarea id="f-ing" maxlength="400">' + esc(it.ing) + '</textarea>' +
+    '<label>' + U('Модифікації (безкоштовні)') + '</label><div id="modbox"></div>' +
+    '<label>' + U('Екстри (платні)') + '</label><div id="extbox"></div>' +
+    '<label class="chk"><input type="checkbox" id="f-meat"' + (it.meat ? ' checked' : '') + '>' + U('Питати прожарку м’яса (для бургерів)') + '</label>' +
+    '<label>' + U('Фото: назва файлу без .jpg з папки images (порожньо = логотип)') + '</label><input id="f-img" value="' + esc(it.img) + '">' +
+    '<label style="margin-top:20px;color:var(--text);font-weight:700">' + U('Англійська (необов’язково)') + '</label>' +
+    '<label>' + U('Назва (EN)') + '</label><input id="f-nen" value="' + esc(it.name_en) + '">' +
+    '<label>' + U('Опис (EN)') + '</label><input id="f-den" value="' + esc(it.desc_en) + '">' +
+    '<label>' + U('Склад (EN)') + '</label><textarea id="f-ien">' + esc(it.ing_en) + '</textarea>' +
+    '<label>' + U('ID варіанта Loyverse (необов’язково)') + '</label><input id="f-lv" value="' + esc(it.loyverse_variant_id || '') + '">' +
+    '<div class="acts"><button class="btn g" id="e-ok">' + U('Готово') + '</button><button class="btn n" id="e-x">' + U('Закрити') + '</button></div>' +
+    (isNew ? '' : '<div class="acts"><button class="btn n" id="e-up">' + U('↑ Вище') + '</button><button class="btn n" id="e-dn">' + U('↓ Нижче') + '</button><button class="btn r" id="e-del">' + U('Видалити') + '</button></div>');
+  renderMods(); renderExtras();
+  $('ov').classList.add('open'); $('ov').scrollTop = 0;
+  $('e-x').onclick = closeEd;
+  $('e-ok').onclick = function () { applyEd(it) };
+  if (!isNew) {
+    $('e-up').onclick = function () { move(-1) }; $('e-dn').onclick = function () { move(1) };
+    $('e-del').onclick = function () {
+      if (!confirm(U('Видалити «') + it.name + U('»? Зміна збережеться після «Зберегти».'))) return;
+      cats[ci].items.splice(ii, 1); touch(); closeEd(); render();
+    };
+  }
+}
+// ---------- selector de modificaciones y extras ----------
+function knownMods() {
+  var cnt = {};
+  ['mumu', 'hotspot'].forEach(function (b) { menu.brands[b].categories.forEach(function (c) { c.items.forEach(function (it) { (it.mods || []).forEach(function (m) { cnt[m] = (cnt[m] || 0) + 1 }) }) }) });
+  return Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || a.localeCompare(b) });
+}
+function knownExtras() {
+  var map = {};
+  ['mumu', 'hotspot'].forEach(function (b) { menu.brands[b].categories.forEach(function (c) { c.items.forEach(function (it) { (it.extras || []).forEach(function (e) { var k = e[0].toLowerCase(); if (!map[k]) map[k] = [e[0], e[1]] }) }) }) });
+  return Object.keys(map).map(function (k) { return map[k] }).sort(function (a, b) { return a[0].localeCompare(b[0]) });
+}
+function renderMods() {
+  var sel = editing.mods, low = sel.map(function (m) { return m.toLowerCase() });
+  var h = '<div class="sub">' + U('Обрано:') + '</div><div class="chips">' +
+    (sel.length ? sel.map(function (m, i) { return '<button type="button" class="chip on" data-rm="' + i + '">' + esc(m) + ' ✕</button>' }).join('') : '<span class="hint">' + U('Нічого не обрано') + '</span>') + '</div>';
+  var rest = knownMods().filter(function (m) { return low.indexOf(m.toLowerCase()) < 0 });
+  if (rest.length) h += '<div class="sub">' + U('Додати зі списку:') + '</div><div class="chips">' + rest.map(function (m) { return '<button type="button" class="chip" data-am="' + esc(m) + '">+ ' + esc(m) + '</button>' }).join('') + '</div>';
+  h += '<div class="addrow"><input id="m-new" placeholder="' + esc(U('Нова модифікація…')) + '" maxlength="80"><button type="button" class="mini" id="m-add">' + U('Додати') + '</button></div>';
+  $('modbox').innerHTML = h;
+}
+function renderExtras() {
+  var sel = editing.extras, low = sel.map(function (e) { return e[0].toLowerCase() });
+  var h = '<div class="sub">' + U('Обрано:') + '</div>' +
+    (sel.length ? sel.map(function (e, i) { return '<div class="xrow"><span>' + esc(e[0]) + '</span><input type="number" inputmode="decimal" step="0.1" min="0" value="' + e[1] + '" data-xp="' + i + '"><button type="button" class="chip on" data-rx="' + i + '">✕</button></div>' }).join('') : '<div class="hint" style="margin-bottom:8px">' + U('Нічого не обрано') + '</div>');
+  var rest = knownExtras().filter(function (e) { return low.indexOf(e[0].toLowerCase()) < 0 });
+  if (rest.length) h += '<div class="sub">' + U('Додати зі списку:') + '</div><div class="chips">' + rest.map(function (e) { return '<button type="button" class="chip" data-ax="' + esc(e[0]) + '">+ ' + esc(e[0]) + ' <small>' + eur(e[1]) + '</small></button>' }).join('') + '</div>';
+  h += '<div class="addrow x"><input id="x-new" placeholder="' + esc(U('Нова екстра…')) + '" maxlength="80"><input id="x-price" type="number" inputmode="decimal" step="0.1" min="0" placeholder="' + esc(U('ціна')) + '"><button type="button" class="mini" id="x-add">' + U('Додати') + '</button></div>';
+  $('extbox').innerHTML = h;
+}
+function addMod(t) { t = (t || '').trim(); if (!t) return; if (editing.mods.map(function (m) { return m.toLowerCase() }).indexOf(t.toLowerCase()) < 0) editing.mods.push(t); renderMods() }
+function addExtra(n, p) {
+  n = (n || '').trim(); if (!n) return;
+  var known = knownExtras().filter(function (e) { return e[0].toLowerCase() === n.toLowerCase() })[0];
+  var price = known && (p === undefined || p === null || p === '') ? known[1] : Math.round(parseFloat(String(p).replace(',', '.')) * 100) / 100;
+  if (!isFinite(price) || price < 0) { toast(U('Не збережено: ') + 'precio'); return }
+  if (editing.extras.map(function (e) { return e[0].toLowerCase() }).indexOf(n.toLowerCase()) < 0) editing.extras.push([known ? known[0] : n, price]);
+  renderExtras();
+}
+$('sheet').addEventListener('click', function (e) {
+  if (!editing) return;
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.rm !== undefined) { editing.mods.splice(+t.dataset.rm, 1); renderMods() }
+  else if (t.dataset.am !== undefined) addMod(t.dataset.am)
+  else if (t.id === 'm-add') addMod($('m-new').value)
+  else if (t.dataset.rx !== undefined) { editing.extras.splice(+t.dataset.rx, 1); renderExtras() }
+  else if (t.dataset.ax !== undefined) addExtra(t.dataset.ax)
+  else if (t.id === 'x-add') addExtra($('x-new').value, $('x-price').value);
+});
+$('sheet').addEventListener('change', function (e) {
+  if (!editing || e.target.dataset.xp === undefined) return;
+  var v = Math.round(parseFloat(String(e.target.value).replace(',', '.')) * 100) / 100;
+  if (isFinite(v) && v >= 0) editing.extras[+e.target.dataset.xp][1] = v; else e.target.value = editing.extras[+e.target.dataset.xp][1];
+});
+$('sheet').addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'm-new') { e.preventDefault(); addMod(e.target.value) }
+  else if (e.target.id === 'x-new' || e.target.id === 'x-price') { e.preventDefault(); addExtra($('x-new').value, $('x-price').value) }
+});
+
+function closeEd() { $('ov').classList.remove('open'); editing = null }
+function move(d) {
+  var arr = menu.brands[brand].categories[editing.ci].items, i = editing.ii, j = i + d;
+  if (j < 0 || j >= arr.length) return;
+  var t = arr[i]; arr[i] = arr[j]; arr[j] = t; touch(); closeEd(); render();
+}
+function lines(id) { return $(id).value.split('\n').map(function (s) { return s.trim() }).filter(Boolean) }
+function applyEd(it) {
+  var name = $('f-name').value.trim(); if (!name) { toast(U('Не збережено: ') + 'nombre'); return }
+  var price = parseFloat($('f-price').value.replace(',', '.')); if (!isFinite(price) || price < 0) { toast(U('Не збережено: ') + 'precio'); return }
+  // pendientes en los campos «nueva…» sin pulsar Añadir
+  if ($('m-new') && $('m-new').value.trim()) addMod($('m-new').value);
+  if ($('x-new') && $('x-new').value.trim()) addExtra($('x-new').value, $('x-price').value);
+  var extras = editing.extras;
+  var obj = Object.assign({}, it, {
+    name: name, price: Math.round(price * 100) / 100, desc: $('f-desc').value.trim(), ing: $('f-ing').value.trim(),
+    mods: editing.mods.slice(), extras: extras.map(function (e) { return [e[0], e[1]] }), meat: $('f-meat').checked, img: $('f-img').value.trim().replace(/\.(jpg|jpeg|png)$/i, ''),
+    name_en: $('f-nen').value.trim(), desc_en: $('f-den').value.trim(), ing_en: $('f-ien').value.trim(), loyverse_variant_id: $('f-lv').value.trim() || undefined
+  });
+  var cats = menu.brands[brand].categories, newCi = +$('f-cat').value;
+  if (editing.isNew) { obj._new = true; cats[newCi].items.push(obj) }
+  else if (newCi !== editing.ci) { cats[editing.ci].items.splice(editing.ii, 1); cats[newCi].items.push(obj) }
+  else cats[editing.ci].items[editing.ii] = obj;
+  if (obj.key) syncPrice(obj.key, obj.price);
+  syncExtras(obj);
+  touch(); closeEd(); render();
+}
+
+$('save').onclick = function () {
+  var copy = JSON.parse(JSON.stringify(menu));
+  ['mumu', 'hotspot'].forEach(function (b) { copy.brands[b].categories.forEach(function (c) { c.items.forEach(function (it) { delete it._new }) }) });
+  $('save').disabled = true;
+  api('/admin/menu-save', { menu: copy }).then(function (j) {
+    $('save').disabled = false;
+    if (j.ok) { toast(U('Збережено ✅')); load() } else toast(U('Не збережено: ') + (j.error || j._status));
+  }).catch(function () { $('save').disabled = false; toast(U('Немає зв’язку із сервером')) });
+};
+$('discard').onclick = function () { load() };
+window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = '' } });
+load();
+</script></body></html>
