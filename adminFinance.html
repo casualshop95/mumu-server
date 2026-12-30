@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Фінанси · MU-MU / HOT SPOT</title>
+<style>
+:root{--bg:#14110f;--card:#211c19;--line:#352d28;--tx:#f4ede6;--mut:#a89c92;--acc:#ff8a3d;--ok:#4cc38a;--bad:#ef5b5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+header h1{font-size:18px;margin:0;flex:1}
+button,select,input{font:inherit;color:var(--tx)}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn.pri{background:var(--acc);color:#1a1209;border-color:var(--acc);font-weight:700}
+.btn.sm{padding:5px 9px;font-size:13px}
+.tabs{display:flex;gap:6px;padding:10px 16px;overflow-x:auto}
+.tabs .btn.on{background:var(--acc);color:#1a1209;border-color:var(--acc);font-weight:700}
+main{padding:0 16px;max-width:820px;margin:0 auto}
+.periods{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.periods .btn.on{border-color:var(--acc);color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.k small{color:var(--mut);display:block}.k b{font-size:21px}
+.k.wide{grid-column:1/3}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+h2{font-size:15px;margin:20px 0 8px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px 6px;overflow-x:auto}
+.bars div{flex:1;min-width:8px;display:flex;flex-direction:row;align-items:flex-end;gap:1px;height:100%}
+.bars i{display:block;flex:1;border-radius:3px 3px 0 0;min-height:1px}
+.bars .s{background:var(--acc)}.bars .e{background:#6a5ad8}
+.legend{font-size:12px;color:var(--mut);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}
+.cat{display:flex;align-items:center;gap:8px;margin:6px 0}
+.cat .n{flex:0 0 46%;font-size:14px}.cat .b{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.cat .b i{display:block;height:100%;background:var(--acc)}.cat .v{flex:0 0 74px;text-align:right}
+.exp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.exp .m{flex:1;min-width:0}.exp .m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exp small{color:var(--mut)}
+.exp .a{font-weight:700}
+.note{background:#3a2b12;border:1px solid #6b4a12;border-radius:10px;padding:9px 12px;margin:10px 0;font-size:13px}
+.err{background:#3a1616;border-color:#7a2a2a}
+.fab{position:fixed;right:16px;bottom:18px;z-index:6;border-radius:30px;padding:14px 20px;box-shadow:0 6px 20px #0008}
+.sheet{position:fixed;inset:0;background:#000a;z-index:10;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;border:1px solid var(--line)}
+label{display:block;color:var(--mut);font-size:12px;margin:10px 0 3px}
+.f{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips .btn.on{background:var(--acc);color:#1a1209;border-color:var(--acc)}
+.hide{display:none}
+.ex a{display:block;margin:8px 0;text-decoration:none;color:var(--tx)}
+.help{color:var(--mut);font-size:13px}
+</style></head><body>
+<header><h1 id="ttl">💶 Фінанси</h1><button class="btn sm" id="lang">ES</button><a class="btn sm" id="back" style="text-decoration:none;color:inherit">←</a></header>
+<div class="tabs" id="tabs"></div>
+<main>
+<div id="warn"></div>
+<section id="v-over">
+  <div class="periods" id="periods"></div>
+  <div class="periods hide" id="custom"><input type="date" class="f" id="cf" style="width:auto"><input type="date" class="f" id="ct" style="width:auto"><button class="btn sm" id="cgo">OK</button></div>
+  <div class="grid" id="kpi"></div>
+  <h2 id="h-chart"></h2><div class="bars" id="bars"></div><div class="legend" id="leg"></div>
+  <h2 id="h-cat"></h2><div id="cats"></div>
+  <h2 id="h-tbl"></h2>
+  <div class="periods" id="groups"></div>
+  <table id="tbl"></table>
+  <div class="help" id="sync" style="margin-top:14px"></div>
+</section>
+<section id="v-exp" class="hide"><div id="elist"></div></section>
+<section id="v-plat" class="hide"><p class="help" id="plat-help"></p><div id="plist"></div></section>
+<section id="v-rec" class="hide">
+  <p class="help" id="rec-help"></p><div id="rlist"></div>
+  <button class="btn" id="radd" style="margin-top:8px"></button>
+  <button class="btn pri" id="rsave" style="margin-top:8px"></button>
+</section>
+<section id="v-exp2" class="hide ex">
+  <p class="help" id="ex-help"></p>
+  <a class="btn" id="x1"></a><a class="btn" id="x2"></a><a class="btn" id="x3"></a><a class="btn" id="x4"></a><a class="btn" id="x5"></a>
+  <h2 id="h-set"></h2>
+  <label id="l-iva"></label>
+  <div class="chips" id="ivaSales"></div>
+  <p class="help" id="disc"></p>
+</section>
+</main>
+<button class="btn pri fab" id="fab"></button>
+
+<div class="sheet" id="sheet"><div class="in">
+  <h2 id="sh-t" style="margin-top:0;color:var(--tx)"></h2>
+  <div id="invBox" style="background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:12px;text-align:center">
+    <button class="btn pri" id="invBtn" style="width:100%"></button>
+    <input type="file" id="invFile" accept="image/*,application/pdf" class="hide">
+    <div id="invSt" class="help" style="margin-top:6px"></div>
+  </div>
+  <div id="presets" class="chips" style="margin:4px 0 2px"></div>
+  <div class="row2"><div><label id="l-amt"></label><input class="f" id="f-amt" inputmode="decimal" placeholder="0,00"></div>
+  <div><label id="l-date"></label><input class="f" type="date" id="f-date"></div></div>
+  <label id="l-cat"></label><select class="f" id="f-cat"></select>
+  <label id="l-iva2"></label><div class="chips" id="f-iva"></div>
+  <a href="#" id="multiToggle" style="color:var(--acc);font-size:13px;display:inline-block;margin-top:6px"></a>
+  <div id="multi" class="hide" style="margin-top:8px"><div class="chips" id="baseMode" style="margin-bottom:6px"></div><div id="mrows"></div>
+   <button class="btn sm" id="madd" type="button"></button> <b id="mtot" style="float:right"></b></div>
+  <label id="l-desc"></label><input class="f" id="f-desc" maxlength="120">
+  <div class="row2"><div><label id="l-sup"></label><input class="f" id="f-sup" maxlength="80" list="supList" autocomplete="off"><datalist id="supList"></datalist></div>
+  <div><label id="l-paid"></label><select class="f" id="f-paid"></select></div></div>
+  <div style="display:flex;gap:8px;margin-top:16px"><button class="btn pri" id="f-save" style="flex:1"></button><button class="btn" id="f-cancel"></button><button class="btn" id="f-del" style="color:var(--bad)">🗑</button></div>
+</div></div>
+
+<div class="sheet" id="sheet2"><div class="in">
+  <h2 id="s-t" style="margin-top:0;color:var(--tx)"></h2>
+  <label id="s-lp"></label><div class="chips" id="s-plat"></div>
+  <div class="row2"><div><label id="s-ld"></label><input class="f" type="date" id="s-date"></div><div><label id="s-lm"></label><div class="chips" id="s-mode"></div></div></div>
+  <label id="s-li" style="color:var(--ok)"></label><div id="s-inc"></div><button class="btn sm" type="button" id="s-ai"></button>
+  <label id="s-lc" style="color:var(--bad)"></label><div id="s-cost"></div><button class="btn sm" type="button" id="s-ac"></button>
+  <div style="margin:12px 0"><b id="s-net"></b></div>
+  <div style="background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:10px;text-align:center"><button class="btn" type="button" id="s-fb" style="width:100%"></button><input type="file" id="s-file" accept="image/*,application/pdf" class="hide"><div id="s-fs" class="help" style="margin-top:6px"></div></div>
+  <div style="display:flex;gap:8px;margin-top:16px"><button class="btn pri" id="s-save" style="flex:1"></button><button class="btn" id="s-cancel"></button><button class="btn" id="s-del" style="color:var(--bad)">🗑</button></div>
+</div></div>
+<script>
+const KEY=new URLSearchParams(location.search).get('key')||'';
+const D={uk:{ttl:'💶 Фінанси',tabs:['Огляд','Витрати','Платформи','Постійні','Експорт'],per:['Сьогодні','7 днів','Цей місяць','Мин. місяць','Квартал','Свій'],
+ sales:'Продажі (з IVA)',exp:'Витрати',profit:'Прибуток (без IVA)',iva:'IVA до сплати',orders:'Замовлень',avg:'Середній чек',margin:'Маржа',cash:'Готівка',card:'Картка',
+ ivaTip:'IVA стягнуто {a} − сплачено постачальникам {b}',chart:'Продажі та витрати',cat:'Витрати за категоріями',tbl:'Детально',g:['День','Тиждень','Місяць'],
+ th:['Період','Продажі','Витрати','Прибуток','IVA'],noexp:'Витрат за період немає. Додайте першу кнопкою «+».',add:'＋ Витрата',editT:'Витрата',newT:'Нова витрата',
+ amt:'Сума (з IVA), €',date:'Дата',catL:'Категорія',ivaL:'IVA в чеку',desc:'Опис',sup:'Постачальник',paid:'Оплата',paids:['—','Готівка','Картка','Банк'],save:'Зберегти',cancel:'Скасувати',newcat:'＋ Нова категорія…',catName:'Назва категорії',
+ recH:'Постійні щомісячні витрати (оренда, зарплати, autónomo, інтернет…). Додаються автоматично щомісяця в обраний день.',radd:'＋ Додати',rsave:'Зберегти постійні',day:'день',rsaved:'Збережено ✓',
+ exH:'Файли CSV відкриваються в Excel. Період — той, що обрано на вкладці «Огляд».',x1:'📊 Зведення (продажі, витрати, IVA, прибуток)',x2:'🧾 Усі витрати',x3:'💳 Продажі по днях',
+ set:'Налаштування',ivaS:'Ставка IVA на продажі (якщо Loyverse не веде податок)',disc:'Це довідник для вас і gestor, а не бухгалтерія. Прибуток тут = продажі без IVA − витрати без IVA, до податку на прибуток/IRPF. Остаточні цифри підтверджує gestor.',
+ syncL:'Продажі синхронізовано з Loyverse:',refresh:'Оновити з Loyverse',addS:'＋ Виплата платформи',platH:'Розрахунки з Uber Eats, Just Eat, Cloudtown Brands: продажі/послуги (дохід) і комісії або утримання (витрати) з однієї фактури. Дохід потрапляє у звіт разом із Loyverse.',noplat:'Розрахунків за період немає.',netL:'Чиста виплата',incL:'Дохід',costL:'Утримання / витрати',sNew:'Розрахунок з платформою',sPlat:'Платформа',sInc:'Дохід за фактурою (продажі, послуги)',sCost:'Утримано / витрати (комісія, продукти)',sAddI:'＋ рядок доходу',sAddC:'＋ рядок витрати',sNet:'Чиста виплата:',sFile:'📎 Прикріпити фактуру',pre:'Швидко:',presets:['🥖 Pan 4%','🥩 Carne 10%','🛒 Cash&Carry 4/10/21','💡 Servicios 21%'],x5:'🛵 Платформи (Uber, Just Eat, Cloudtown)',inv:'📎 Завантажити фактуру (фото / PDF)',invH:'Сфотографуйте або виберіть файл — він збережеться разом із витратою (для gestor).',invUp:'Завантажую…',invScan:'Читаю фактуру…',invOk:'Фактуру прикріплено ✓ Перевірте дані.',invAi:'Дані прочитано ✓ Перевірте та збережіть.',invView:'👁 Відкрити фактуру',invRep:'Замінити',x4:'🗂 Усі фактури за період (ZIP)',multi:'➗ Кілька ставок IVA в одній фактурі',single:'↩ Одна ставка IVA',mAdd:'＋ ставка',mWith:'з IVA',mBase:'База (без IVA)',mTot:'Разом:',nonp:'⚠️ Railway Volume (/data) не підключено — дані зітруться при деплої. Підключіть Volume, як для меню.',syncErr:'Не вдалося отримати продажі з Loyverse: ',del:'Видалити витрату?',of:'з'},
+es:{ttl:'💶 Finanzas',tabs:['Resumen','Gastos','Plataformas','Fijos','Exportar'],per:['Hoy','7 días','Este mes','Mes pasado','Trimestre','Otro'],
+ sales:'Ventas (IVA incl.)',exp:'Gastos',profit:'Beneficio (sin IVA)',iva:'IVA a ingresar',orders:'Pedidos',avg:'Ticket medio',margin:'Margen',cash:'Efectivo',card:'Tarjeta',
+ ivaTip:'IVA repercutido {a} − soportado {b}',chart:'Ventas y gastos',cat:'Gastos por categoría',tbl:'Detalle',g:['Día','Semana','Mes'],
+ th:['Periodo','Ventas','Gastos','Beneficio','IVA'],noexp:'No hay gastos en el periodo. Añade el primero con «+».',add:'＋ Gasto',editT:'Gasto',newT:'Nuevo gasto',
+ amt:'Importe (IVA incl.), €',date:'Fecha',catL:'Categoría',ivaL:'IVA en la factura',desc:'Concepto',sup:'Proveedor',paid:'Pago',paids:['—','Efectivo','Tarjeta','Banco'],save:'Guardar',cancel:'Cancelar',newcat:'＋ Nueva categoría…',catName:'Nombre de la categoría',
+ recH:'Gastos fijos mensuales (alquiler, nóminas, autónomo, internet…). Se añaden solos cada mes en el día elegido.',radd:'＋ Añadir',rsave:'Guardar fijos',day:'día',rsaved:'Guardado ✓',
+ exH:'Los CSV se abren con Excel. El periodo es el elegido en «Resumen».',x1:'📊 Resumen (ventas, gastos, IVA, beneficio)',x2:'🧾 Todos los gastos',x3:'💳 Ventas por día',
+ set:'Ajustes',ivaS:'Tipo de IVA de las ventas (si Loyverse no lo calcula)',disc:'Es una guía para ti y tu gestor, no contabilidad oficial. Beneficio = ventas sin IVA − gastos sin IVA, antes de impuesto sobre beneficios/IRPF. Las cifras finales las confirma tu gestor.',
+ syncL:'Ventas sincronizadas con Loyverse:',refresh:'Actualizar desde Loyverse',addS:'＋ Liquidación plataforma',platH:'Liquidaciones de Uber Eats, Just Eat, Cloudtown Brands: ventas/servicios (ingreso) y comisiones o descuentos (gasto) de una misma factura. El ingreso entra en el informe junto con Loyverse.',noplat:'No hay liquidaciones en el periodo.',netL:'Pago neto',incL:'Ingreso',costL:'Descuentos / gastos',sNew:'Liquidación de plataforma',sPlat:'Plataforma',sInc:'Ingresos de la factura (ventas, servicios)',sCost:'Descuentos / gastos (comisión, productos)',sAddI:'＋ línea de ingreso',sAddC:'＋ línea de gasto',sNet:'Pago neto:',sFile:'📎 Adjuntar factura',pre:'Rápido:',presets:['🥖 Pan 4%','🥩 Carne 10%','🛒 Cash&Carry 4/10/21','💡 Servicios 21%'],x5:'🛵 Plataformas (Uber, Just Eat, Cloudtown)',inv:'📎 Subir factura (foto / PDF)',invH:'Haz una foto o elige un archivo: se guarda junto con el gasto (para el gestor).',invUp:'Subiendo…',invScan:'Leyendo la factura…',invOk:'Factura adjunta ✓ Revisa los datos.',invAi:'Datos leídos ✓ Revisa y guarda.',invView:'👁 Ver factura',invRep:'Cambiar',x4:'🗂 Todas las facturas del periodo (ZIP)',multi:'➗ Varios tipos de IVA en la factura',single:'↩ Un solo tipo de IVA',mAdd:'＋ tipo',mWith:'con IVA',mBase:'Base (sin IVA)',mTot:'Total:',nonp:'⚠️ El Volume de Railway (/data) no está conectado: los datos se borrarán al desplegar.',syncErr:'No se pudieron obtener las ventas de Loyverse: ',del:'¿Borrar el gasto?',of:'de'}};
+let curFile=null,multi=false,mBase=false,mLines=[];let L=localStorage.getItem('finLang')||'uk',T=D[L],R=null,P=2,G='day',range={},tab=0,editing=null,fIva=10,rec=[];
+const $=id=>document.getElementById(id);
+const eur=n=>(Number(n)||0).toLocaleString(L==='uk'?'uk-UA':'es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+const mad=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Madrid'});
+function addD(s,n){const t=new Date(s+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+function calc(i){const t=mad(),[y,m]=t.split('-').map(Number),pad=n=>String(n).padStart(2,'0');
+ if(i===0)return{from:t,to:t,g:'day'};if(i===1)return{from:addD(t,-6),to:t,g:'day'};
+ if(i===2)return{from:y+'-'+pad(m)+'-01',to:t,g:'day'};
+ if(i===3){const py=m===1?y-1:y,pm=m===1?12:m-1;const last=new Date(py,pm,0).getDate();return{from:py+'-'+pad(pm)+'-01',to:py+'-'+pad(pm)+'-'+last,g:'day'}}
+ if(i===4){const q=Math.floor((m-1)/3)*3+1;return{from:y+'-'+pad(q)+'-01',to:t,g:'month'}}
+ return{from:$('cf').value||t,to:$('ct').value||t,g:'day'}}
+function api(path,body){const u='/admin/'+path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(KEY);
+ return fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}).then(r=>r.json())}
+async function load(force){
+ range=calc(P);G=G||range.g;
+ const qs='finance-data?from='+range.from+'&to='+range.to+'&group='+G+(force?'&force=1':'');
+ $('sync').textContent='…';
+ try{R=await api(qs)}catch(e){$('warn').innerHTML='<div class="note err">'+esc(e.message)+'</div>';return}
+ render()}
+function catName(k){const c=(R.categories||[]).find(c=>c.key===k);return c?c[L]:k}
+function render(){
+ T=D[L];document.documentElement.lang=L;$('ttl').textContent=T.ttl;$('lang').textContent=L==='uk'?'ES':'UK';
+ $('tabs').innerHTML=T.tabs.map((n,i)=>'<button class="btn'+(i===tab?' on':'')+'" data-t="'+i+'">'+n+'</button>').join('');
+ ['v-over','v-exp','v-plat','v-rec','v-exp2'].forEach((id,i)=>$(id).classList.toggle('hide',i!==tab));
+ $('fab').textContent=tab===2?T.addS:T.add;$('fab').classList.toggle('hide',tab>=3);
+ let w='';if(R&&R.persistent===false)w+='<div class="note">'+T.nonp+'</div>';
+ if(R&&R.syncError)w+='<div class="note err">'+T.syncErr+esc(R.syncError)+'</div>';$('warn').innerHTML=w;
+ $('periods').innerHTML=T.per.map((n,i)=>'<button class="btn sm'+(i===P?' on':'')+'" data-p="'+i+'">'+n+'</button>').join('');
+ $('custom').classList.toggle('hide',P!==5);
+ if(!R)return;const t=R.total;
+ $('kpi').innerHTML=
+  '<div class="k wide"><small>'+T.profit+'</small><b class="'+(t.profit>=0?'pos':'neg')+'">'+eur(t.profit)+'</b> <small style="display:inline">· '+T.margin+' '+t.margin+'%</small></div>'+
+  '<div class="k"><small>'+T.sales+'</small><b>'+eur(t.sales)+'</b></div><div class="k"><small>'+T.exp+'</small><b>'+eur(t.expenses)+'</b></div>'+
+  '<div class="k"><small>'+T.orders+' · '+T.avg+'</small><b>'+t.orders+' · '+eur(t.avgTicket)+'</b></div>'+
+  '<div class="k"><small>'+T.iva+'</small><b>'+eur(t.ivaToPay)+'</b><small>'+T.ivaTip.replace('{a}',eur(t.ivaOut)).replace('{b}',eur(t.ivaIn))+'</small></div>'+
+  (t.platform?'<div class="k wide"><small>'+T.tabs[2]+'</small><b>'+eur(t.platform)+'</b></div>':'')+'<div class="k"><small>'+T.cash+'</small><b>'+eur(t.cash)+'</b></div><div class="k"><small>'+T.card+'</small><b>'+eur(t.card)+'</b></div>';
+ $('h-chart').textContent=T.chart;$('h-cat').textContent=T.cat;$('h-tbl').textContent=T.tbl;
+ const mx=Math.max(1,...R.series.map(b=>Math.max(b.sales,b.expenses)));
+ $('bars').innerHTML=R.series.map(b=>'<div title="'+b.key+'"><i class="e" style="height:'+b.expenses/mx*100+'%"></i><i class="s" style="height:'+b.sales/mx*100+'%"></i></div>').join('');
+ $('leg').innerHTML='<span style="color:var(--acc)">■</span> '+T.sales+' &nbsp; <span style="color:#6a5ad8">■</span> '+T.exp;
+ const cs=Object.entries(R.byCategory).sort((a,b)=>b[1].amount-a[1].amount),cm=cs.length?cs[0][1].amount:1;
+ $('cats').innerHTML=cs.length?cs.map(([k,v])=>'<div class="cat"><span class="n">'+esc(catName(k))+'</span><span class="b"><i style="width:'+v.amount/cm*100+'%"></i></span><span class="v">'+eur(v.amount)+'</span></div>').join(''):'<p class="help">'+T.noexp+'</p>';
+ $('groups').innerHTML=T.g.map((n,i)=>{const k=['day','week','month'][i];return'<button class="btn sm'+(G===k?' on':'')+'" data-g="'+k+'">'+n+'</button>'}).join('');
+ $('tbl').innerHTML='<tr>'+T.th.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+R.series.filter(b=>b.sales||b.expenses).reverse().map(b=>'<tr><td>'+b.key.slice(G==='month'?0:5)+'</td><td>'+eur(b.sales)+'</td><td>'+eur(b.expenses)+'</td><td class="'+(b.profit>=0?'pos':'neg')+'">'+eur(b.profit)+'</td><td>'+eur(b.ivaOut-b.ivaIn)+'</td></tr>').join('');
+ $('sync').innerHTML=T.syncL+' '+(R.lastSync?new Date(R.lastSync).toLocaleString(L==='uk'?'uk-UA':'es-ES'):'—')+' · <a href="#" id="rf" style="color:var(--acc)">'+T.refresh+'</a>';
+ // витрати
+ $('elist').innerHTML=R.expenses.length?R.expenses.map(e=>'<div class="exp" data-e="'+e.id+'"><div class="m"><div>'+esc(e.desc||catName(e.category))+'</div><small>'+e.date+' · '+esc(catName(e.category))+(e.supplier?' · '+esc(e.supplier):'')+(e.lines?' · IVA '+e.lines.map(l=>l.iva).join('/')+'%':e.iva?' · IVA '+e.iva+'%':'')+(e.rec?' · ↻':'')+(e.file?' · 📎':'')+(e.settle?' · 🛵':'')+'</small></div><div class="a">'+eur(e.amount)+'</div></div>').join(''):'<p class="help">'+T.noexp+'</p>';
+ $('plat-help').textContent=T.platH;
+ $('plist').innerHTML=R.settlements.length?R.settlements.map(s=>'<div class="exp" data-s="'+s.id+'"><div class="m"><div>🛵 '+esc(s.platform)+(s.file?' 📎':'')+'</div><small>'+s.date+' · '+T.incL+' '+eur(s.incomeTotal)+' · '+T.costL+' '+eur(s.costsTotal)+'</small></div><div class="a">'+eur(s.net)+'</div></div>').join(''):'<p class="help">'+T.noplat+'</p>';
+ // постійні
+ $('rec-help').textContent=T.recH;$('radd').textContent=T.radd;$('rsave').textContent=T.rsave;drawRec();
+ // експорт
+ $('ex-help').textContent=T.exH;const qs2='&from='+range.from+'&to='+range.to+'&key='+encodeURIComponent(KEY);
+ $('x1').textContent=T.x1;$('x1').href='/admin/finance-export?type=resumen&group='+(G)+qs2;
+ $('x2').textContent=T.x2;$('x2').href='/admin/finance-export?type=gastos'+qs2;
+ $('x3').textContent=T.x3;$('x3').href='/admin/finance-export?type=ventas'+qs2;
+ $('x5').textContent=T.x5;$('x5').href='/admin/finance-export?type=plataformas'+qs2;
+ $('x4').textContent=T.x4;$('x4').href='/admin/finance-invoices-zip?'+qs2.slice(1);
+ $('h-set').textContent=T.set;$('l-iva').textContent=T.ivaS;$('disc').textContent=T.disc;
+ $('ivaSales').innerHTML=[0,4,10,21].map(v=>'<button class="btn sm'+(R.settings.salesIva===v?' on':'')+'" data-si="'+v+'">'+v+'%</button>').join('');
+}
+function drawRec(){
+ const opts=(R.categories||[]).map(c=>'<option value="'+c.key+'">'+esc(c[L])+'</option>').join('');
+ $('rlist').innerHTML=rec.map((r,i)=>'<div class="exp" style="flex-wrap:wrap" data-r="'+i+'"><input class="f" style="flex:2 1 140px" data-k="desc" placeholder="'+T.desc+'" value="'+esc(r.desc)+'"><input class="f" style="flex:1 1 80px" data-k="amount" inputmode="decimal" placeholder="€" value="'+(r.amount||'')+'"><select class="f" style="flex:2 1 140px" data-k="category">'+opts+'</select><select class="f" style="flex:1 1 70px" data-k="iva">'+[0,4,10,21].map(v=>'<option '+(+r.iva===v?'selected':'')+'>'+v+'</option>').join('')+'</select><span style="flex:1 1 90px">'+T.day+' <input class="f" style="width:60px;display:inline" data-k="day" inputmode="numeric" value="'+(r.day||1)+'"></span><button class="btn sm" data-rd="'+i+'">🗑</button></div>').join('');
+ document.querySelectorAll('#rlist [data-r]').forEach(el=>{const r=rec[el.dataset.r];el.querySelector('[data-k=category]').value=r.category||'otros'})}
+// sheet
+function openSheet(e){
+ editing=e||null;T=D[L];curFile=e&&e.file?e.file:null;drawInv('');multi=!!(e&&e.lines);mBase=false;mLines=e&&e.lines?e.lines.map(l=>({v:String(l.amount).replace('.',','),iva:l.iva})):[{v:'',iva:10},{v:'',iva:21}];
+ $('sh-t').textContent=e?T.editT:T.newT;$('l-amt').textContent=T.amt;$('l-date').textContent=T.date;$('l-cat').textContent=T.catL;$('l-iva2').textContent=T.ivaL;$('l-desc').textContent=T.desc;$('l-sup').textContent=T.sup;$('l-paid').textContent=T.paid;
+ $('f-save').textContent=T.save;$('f-cancel').textContent=T.cancel;$('f-del').classList.toggle('hide',!e);
+ $('f-cat').innerHTML=R.categories.map(c=>'<option value="'+c.key+'">'+esc(c[L])+'</option>').join('')+'<option value="__new">'+T.newcat+'</option>';
+ $('f-paid').innerHTML=['','cash','card','bank'].map((v,i)=>'<option value="'+v+'">'+T.paids[i]+'</option>').join('');
+ $('f-amt').value=e?String(e.amount).replace('.',','):'';$('f-date').value=e?e.date:mad();$('f-cat').value=e?e.category:'ingredientes';
+ $('f-desc').value=e?e.desc:'';$('f-sup').value=e?e.supplier:'';$('f-paid').value=e?e.paid:'';setIva(e?e.iva:10);drawMulti();drawPresets();$('supList').innerHTML=Object.keys(R.suppliers||{}).map(k=>'<option value="'+esc(k)+'">').join('');
+ $('sheet').classList.add('open');if(!e)setTimeout(()=>$('f-amt').focus(),50)}
+const num=v=>parseFloat(String(v).replace(',','.'))||0;
+function mGross(){return mLines.map(l=>({amount:Math.round((mBase?num(l.v)*(1+l.iva/100):num(l.v))*100)/100,iva:l.iva})).filter(l=>l.amount>0)}
+function drawMulti(){
+ $('multi').classList.toggle('hide',!multi);$('f-iva').classList.toggle('hide',multi);$('f-amt').readOnly=multi;
+ $('multiToggle').textContent=multi?T.single:T.multi;
+ $('baseMode').innerHTML='<button type="button" class="btn sm'+(!mBase?' on':'')+'" data-bm="0">'+T.mWith+'</button><button type="button" class="btn sm'+(mBase?' on':'')+'" data-bm="1">'+T.mBase+'</button>';
+ $('madd').textContent=T.mAdd;
+ $('mrows').innerHTML=mLines.map((l,i)=>'<div class="row2" style="grid-template-columns:2fr 1fr auto;margin:6px 0"><input class="f" inputmode="decimal" placeholder="€" data-mv="'+i+'" value="'+esc(l.v)+'"><select class="f" data-mi="'+i+'">'+[0,4,10,21].map(v=>'<option '+(l.iva===v?'selected':'')+' value="'+v+'">'+v+'%</option>').join('')+'</select><button type="button" class="btn sm" data-md="'+i+'">✕</button></div>').join('');
+ mTotal()}
+function mTotal(){if(!multi){$('mtot').textContent='';return}const t=mGross().reduce((a,l)=>a+l.amount,0);$('mtot').textContent=T.mTot+' '+eur(t);$('f-amt').value=t?String(Math.round(t*100)/100).replace('.',','):''}
+$('multiToggle').onclick=e=>{e.preventDefault();multi=!multi;if(multi&&mLines.every(l=>!l.v)&&num($('f-amt').value)>0){mLines=[{v:$('f-amt').value,iva:fIva},{v:'',iva:fIva===21?10:21}];mBase=false}drawMulti()};
+$('madd').onclick=()=>{if(mLines.length<6){mLines.push({v:'',iva:10});drawMulti()}};
+document.addEventListener('input',e=>{const i=e.target.dataset;if(i.mv!=null){mLines[+i.mv].v=e.target.value;mTotal()}});
+document.addEventListener('change',e=>{const i=e.target.dataset;if(i.mi!=null){mLines[+i.mi].iva=+e.target.value;mTotal()}});
+function setIva(v){fIva=v;$('f-iva').innerHTML=[0,4,10,21].map(x=>'<button class="btn sm'+(x===v?' on':'')+'" data-fi="'+x+'">'+x+'%</button>').join('')}
+function drawInv(msg){
+ $('invBtn').textContent=curFile?T.invRep:T.inv;
+ let h=msg||(curFile?'':T.invH);
+ if(curFile)h='<a href="/admin/finance-file?id='+curFile.id+'&key='+encodeURIComponent(KEY)+'" target="_blank" style="color:var(--acc)">'+T.invView+'</a> '+esc(curFile.name)+(msg?'<br>'+msg:'');
+ $('invSt').innerHTML=h}
+function shrink(file){return new Promise(res=>{
+ if(!file.type.startsWith('image/')||file.type==='image/gif')return res(file);
+ const img=new Image(),u=URL.createObjectURL(file);
+ img.onload=()=>{const m=2000,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file),'image/jpeg',0.82)};
+ img.onerror=()=>res(file);img.src=u})}
+$('invBtn').onclick=()=>$('invFile').click();
+$('invFile').onchange=async()=>{
+ const f0=$('invFile').files[0];if(!f0)return;$('invFile').value='';
+ try{
+  drawInv(T.invUp);const f=await shrink(f0);
+  const q='key='+encodeURIComponent(KEY)+'&name='+encodeURIComponent(f0.name);
+  const up=await fetch('/admin/finance-invoice?'+q,{method:'POST',headers:{'Content-Type':f.type},body:f}).then(r=>r.json());
+  if(up.error)throw new Error(up.error);
+  curFile=up.file;drawInv(T.invScan);
+  const sc=await fetch('/admin/finance-scan?'+q,{method:'POST',headers:{'Content-Type':f.type},body:f}).then(r=>r.json()).catch(()=>({}));
+  if(sc&&sc.ai){
+   if(sc.amount)$('f-amt').value=String(sc.amount).replace('.',',');
+   if(sc.date)$('f-date').value=sc.date;
+   if(sc.category&&[...$('f-cat').options].some(o=>o.value===sc.category))$('f-cat').value=sc.category;
+   if(sc.iva!=null)setIva(sc.iva);
+   if(sc.lines){multi=true;mBase=false;mLines=sc.lines.map(l=>({v:String(l.amount).replace('.',','),iva:l.iva}));drawMulti()}
+   if(sc.desc)$('f-desc').value=sc.desc;
+   if(sc.supplier)$('f-sup').value=sc.supplier;
+   drawInv(T.invAi)}
+  else drawInv(T.invOk+(sc&&sc.error?' (AI: '+esc(sc.error).slice(0,80)+')':''))
+ }catch(e){curFile=null;drawInv('⚠️ '+esc(e.message))}};
+$('f-cat').onchange=async()=>{if($('f-cat').value!=='__new')return;const n=prompt(T.catName);if(!n){$('f-cat').value='otros';return}
+ const r=await api('finance-category',{name:n});if(r.key){await load();const keep=$('f-cat');keep.innerHTML=R.categories.map(c=>'<option value="'+c.key+'">'+esc(c[L])+'</option>').join('')+'<option value="__new">'+T.newcat+'</option>';keep.value=r.key}}
+$('f-save').onclick=async()=>{
+ const b={amount:$('f-amt').value,date:$('f-date').value,category:$('f-cat').value,iva:fIva,desc:$('f-desc').value,supplier:$('f-sup').value,paid:$('f-paid').value,file:curFile||undefined};
+ b.lines=null;
+ if(multi){b.lines=mGross();b.amount=b.lines.reduce((t,l)=>t+l.amount,0)}
+ if(b.category==='__new')b.category='otros';
+ if(editing){b.action='update';b.id=editing.id}
+ const r=await api('finance-expense',b);if(r.error){alert(r.error);return}
+ $('sheet').classList.remove('open');load()};
+$('f-del').onclick=async()=>{if(!confirm(T.del))return;await api('finance-expense',{action:'delete',id:editing.id});$('sheet').classList.remove('open');load()};
+$('f-cancel').onclick=()=>$('sheet').classList.remove('open');
+$('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('open')};
+document.addEventListener('click',async e=>{
+ const bm=e.target.closest('[data-bm]');if(bm){mBase=bm.dataset.bm==='1';drawMulti();return}
+ const md=e.target.closest('[data-md]');if(md){mLines.splice(+md.dataset.md,1);if(mLines.length<2)mLines.push({v:'',iva:10});drawMulti();return}
+ const t=e.target.closest('[data-s],[data-t],[data-p],[data-g],[data-e],[data-fi],[data-si],[data-rd],#rf');if(!t)return;
+ if(t.dataset.t!=null){tab=+t.dataset.t;render()}
+ else if(t.dataset.p!=null){P=+t.dataset.p;G=calc(P).g;if(P!==5)load();else render()}
+ else if(t.dataset.g){G=t.dataset.g;load()}
+ else if(t.dataset.e){const ex=R.expenses.find(x=>x.id===t.dataset.e);if(ex.settle)openSettle(R.settlements.find(s=>s.id===ex.settle));else openSheet(ex)}
+ else if(t.dataset.s){openSettle(R.settlements.find(s=>s.id===t.dataset.s))}
+ else if(t.dataset.fi){setIva(+t.dataset.fi)}
+ else if(t.dataset.si){await api('finance-settings',{salesIva:+t.dataset.si});load()}
+ else if(t.dataset.rd!=null){rec.splice(+t.dataset.rd,1);drawRec()}
+ else if(t.id==='rf'){e.preventDefault();load(true)}});
+$('cgo').onclick=()=>load();
+$('fab').onclick=()=>tab===2?openSettle():openSheet();
+$('radd').onclick=()=>{syncRec();rec.push({desc:'',amount:'',category:'alquiler',iva:21,day:1});drawRec()};
+function syncRec(){document.querySelectorAll('#rlist [data-r]').forEach(el=>{const r=rec[el.dataset.r];el.querySelectorAll('[data-k]').forEach(i=>r[i.dataset.k]=i.value)})}
+$('rsave').onclick=async()=>{syncRec();const r=await api('finance-recurring',{list:rec});if(r.error)return alert(r.error);$('rsave').textContent=T.rsaved;setTimeout(()=>$('rsave').textContent=T.rsave,1500);load().then(()=>{rec=JSON.parse(JSON.stringify(R.recurring));drawRec()})};
+
+// ---------- пресети витрат та постачальники ----------
+const PRE=[{cat:'ingredientes',iva:4},{cat:'ingredientes',iva:10},{cat:'ingredientes',rates:[4,10,21]},{cat:'gestoria',iva:21}];
+function applyRates(rates,iva){
+ if(rates&&rates.length>1){multi=true;mBase=false;mLines=rates.map(r=>({v:'',iva:r}));if(num($('f-amt').value)>0&&!mLines.some(l=>l.v))mLines[0].v=$('f-amt').value}
+ else{multi=false;setIva(iva)}
+ drawMulti()}
+function drawPresets(){$('presets').innerHTML='<small class="help" style="align-self:center">'+T.pre+'</small>'+T.presets.map((n,i)=>'<button type="button" class="btn sm" data-pre="'+i+'">'+n+'</button>').join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=PRE[+b.dataset.pre];
+ $('f-cat').value=p.cat;applyRates(p.rates,p.iva)});
+$('f-sup').addEventListener('change',()=>{if(editing)return;const s=(R.suppliers||{})[$('f-sup').value.trim()];if(!s)return;
+ if([...$('f-cat').options].some(o=>o.value===s.category))$('f-cat').value=s.category;applyRates(s.rates,s.iva)});
+
+// ---------- розрахунки з платформами ----------
+const PL_TPL={'Uber Eats':{i:[['Ventas a través de la plataforma',10]],c:[['Comisión de la plataforma',21,'comisiones']]},
+ 'Just Eat':{i:[['Ventas a través de la plataforma',10]],c:[['Comisión de la plataforma',21,'comisiones']]},
+ 'Cloudtown Brands':{i:[['Servicios (% sobre ventas)',21]],c:[['Productos utilizados',10,'ingredientes']]},
+ 'Otra':{i:[['',10]],c:[['',21,'comisiones']]}};
+let sx={id:null,plat:'Uber Eats',inc:[],cost:[],base:false,file:null};
+const mk=(plat)=>{const t=PL_TPL[plat]||PL_TPL.Otra;return{inc:t.i.map(r=>({label:r[0],v:'',iva:r[1]})),cost:t.c.map(r=>({label:r[0],v:'',iva:r[1],cat:r[2]}))}};
+function openSettle(s){
+ T=D[L];
+ if(s){sx={id:s.id,plat:s.platform,base:false,file:s.file||null,
+  inc:s.income.map(l=>({label:l.label,v:String(l.amount).replace('.',','),iva:l.iva})),cost:s.costs.map(l=>({label:l.label,v:String(l.amount).replace('.',','),iva:l.iva,cat:l.category}))};$('s-date').value=s.date}
+ else{const m=mk('Uber Eats');sx={id:null,plat:'Uber Eats',base:false,file:null,inc:m.inc,cost:m.cost};$('s-date').value=mad()}
+ drawSettle();$('sheet2').classList.add('open')}
+const lineGross=l=>{const v=num(l.v);return Math.round((sx.base?v*(1+l.iva/100):v)*100)/100};
+function drawSettle(){
+ $('s-t').textContent=T.sNew;$('s-lp').textContent=T.sPlat;$('s-ld').textContent=T.date;$('s-lm').textContent=T.amt.replace(/,.*/,'');
+ $('s-li').textContent=T.sInc;$('s-lc').textContent=T.sCost;$('s-ai').textContent=T.sAddI;$('s-ac').textContent=T.sAddC;$('s-save').textContent=T.save;$('s-cancel').textContent=T.cancel;$('s-del').classList.toggle('hide',!sx.id);
+ $('s-plat').innerHTML=(R.platforms||[]).map(p=>'<button type="button" class="btn sm'+(sx.plat===p?' on':'')+'" data-sp="'+esc(p)+'">'+esc(p)+'</button>').join('');
+ $('s-mode').innerHTML='<button type="button" class="btn sm'+(!sx.base?' on':'')+'" data-sbm="0">'+T.mWith+'</button><button type="button" class="btn sm'+(sx.base?' on':'')+'" data-sbm="1">'+T.mBase+'</button>';
+ const ivaSel=(k,i,v)=>'<select class="f" data-k="'+k+'" data-i="'+i+'" data-f="iva">'+[0,4,10,21].map(x=>'<option value="'+x+'"'+(x===v?' selected':'')+'>'+x+'%</option>').join('')+'</select>';
+ $('s-inc').innerHTML=sx.inc.map((l,i)=>'<div class="exp" style="flex-wrap:wrap;gap:6px"><input class="f" style="flex:2 1 150px" data-k="i" data-i="'+i+'" data-f="label" value="'+esc(l.label)+'"><input class="f" style="flex:1 1 80px" inputmode="decimal" placeholder="€" data-k="i" data-i="'+i+'" data-f="v" value="'+esc(l.v)+'">'+ivaSel('i',i,l.iva)+'<button type="button" class="btn sm" data-sx="i'+i+'">✕</button></div>').join('');
+ const cats=(R.categories||[]).map(c=>c);
+ $('s-cost').innerHTML=sx.cost.map((l,i)=>'<div class="exp" style="flex-wrap:wrap;gap:6px"><input class="f" style="flex:2 1 150px" data-k="c" data-i="'+i+'" data-f="label" value="'+esc(l.label)+'"><input class="f" style="flex:1 1 80px" inputmode="decimal" placeholder="€" data-k="c" data-i="'+i+'" data-f="v" value="'+esc(l.v)+'">'+ivaSel('c',i,l.iva)+'<select class="f" style="flex:2 1 140px" data-k="c" data-i="'+i+'" data-f="cat">'+cats.map(c=>'<option value="'+c.key+'"'+(c.key===l.cat?' selected':'')+'>'+esc(c[L])+'</option>').join('')+'</select><button type="button" class="btn sm" data-sx="c'+i+'">✕</button></div>').join('');
+ sNet();drawSFile()}
+function sNet(){const a=sx.inc.reduce((t,l)=>t+lineGross(l),0),b=sx.cost.reduce((t,l)=>t+lineGross(l),0);
+ $('s-net').innerHTML=T.sNet+' <span class="'+(a-b>=0?'pos':'neg')+'">'+eur(a-b)+'</span> <small class="help">('+eur(a)+' − '+eur(b)+')</small>'}
+function drawSFile(){$('s-fb').textContent=T.sFile;$('s-fs').innerHTML=sx.file?'<a href="/admin/finance-file?id='+sx.file.id+'&key='+encodeURIComponent(KEY)+'" target="_blank" style="color:var(--acc)">'+T.invView+'</a> '+esc(sx.file.name):''}
+document.addEventListener('input',e=>{const d=e.target.dataset;if(!d.k)return;const arr=d.k==='i'?sx.inc:sx.cost;arr[+d.i][d.f]=d.f==='iva'?+e.target.value:e.target.value;sNet()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(!d.k)return;const arr=d.k==='i'?sx.inc:sx.cost;arr[+d.i][d.f]=d.f==='iva'?+e.target.value:e.target.value;sNet()});
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-sp]');if(p){sx.plat=p.dataset.sp;if(!sx.id){const m=mk(sx.plat);sx.inc=m.inc;sx.cost=m.cost}drawSettle();return}
+ const bm=e.target.closest('[data-sbm]');if(bm){sx.base=bm.dataset.sbm==='1';drawSettle();return}
+ const x=e.target.closest('[data-sx]');if(x){const k=x.dataset.sx[0],i=+x.dataset.sx.slice(1);(k==='i'?sx.inc:sx.cost).splice(i,1);drawSettle()}});
+$('s-ai').onclick=()=>{sx.inc.push({label:'',v:'',iva:10});drawSettle()};
+$('s-ac').onclick=()=>{sx.cost.push({label:'',v:'',iva:21,cat:'comisiones'});drawSettle()};
+$('s-fb').onclick=()=>$('s-file').click();
+$('s-file').onchange=async()=>{const f0=$('s-file').files[0];if(!f0)return;$('s-file').value='';
+ try{$('s-fs').textContent=T.invUp;const f=await shrink(f0);
+  const up=await fetch('/admin/finance-invoice?key='+encodeURIComponent(KEY)+'&name='+encodeURIComponent(f0.name),{method:'POST',headers:{'Content-Type':f.type},body:f}).then(r=>r.json());
+  if(up.error)throw new Error(up.error);sx.file=up.file;drawSFile()}catch(e){$('s-fs').textContent='⚠️ '+e.message}};
+$('s-save').onclick=async()=>{
+ const mapL=(arr,c)=>arr.map(l=>({label:l.label,amount:lineGross(l),iva:l.iva,category:c?l.cat:undefined})).filter(l=>l.amount>0);
+ const r=await api('finance-settlement',{id:sx.id||undefined,date:$('s-date').value,platform:sx.plat,income:mapL(sx.inc,false),costs:mapL(sx.cost,true),file:sx.file||undefined});
+ if(r.error){alert(r.error);return}$('sheet2').classList.remove('open');load()};
+$('s-del').onclick=async()=>{if(!confirm(T.del))return;await api('finance-settlement',{action:'delete',id:sx.id});$('sheet2').classList.remove('open');load()};
+$('s-cancel').onclick=()=>$('sheet2').classList.remove('open');
+$('sheet2').onclick=e=>{if(e.target.id==='sheet2')$('sheet2').classList.remove('open')};
+
+$('lang').onclick=()=>{L=L==='uk'?'es':'uk';try{localStorage.setItem('finLang',L)}catch(e){}render()};
+$('back').href='/admin/panel?key='+encodeURIComponent(KEY);
+load().then(()=>{if(R){rec=JSON.parse(JSON.stringify(R.recurring||[]));drawRec()}});
+</script></body></html>
